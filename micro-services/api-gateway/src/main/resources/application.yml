@@ -1,0 +1,25 @@
+application:
+    jwt:
+        secret: chuoibimatduocsudungdetaochuakytrongjwtphaidudodai
+eureka:
+    client:
+        fetch-registry: true
+        register-with-eureka: true
+        service-url:
+            defaultZone: http://221.121.0.75:8761/eureka/
+    instance:
+        ip-address: 221.121.0.75
+        prefer-ip-address: true
+server:
+    port: 8080
+spring:
+    application:
+        name: gateway-service
+    cloud:
+        gateway:
+            server:
+                webflux:
+                    discovery:
+                        locator:
+                            enabled: true
+                            lower-case-service-id: true
